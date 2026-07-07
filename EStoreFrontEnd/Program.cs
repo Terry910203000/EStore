@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace EStoreFrontEnd
 {
     public class Program
@@ -8,6 +10,9 @@ namespace EStoreFrontEnd
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<EStoreFrontEnd.Models.EfModels.EStoreContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
 
